@@ -1,0 +1,290 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Rest Test</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://analytics.marcpericot.es/script.js"
+    data-website-id="97ccb574-f2a7-4f41-b115-852a6df36d1e"></script>
+</head>
+
+<body>
+  <div class="app">
+    <div class="tabs">
+      <button class="tab active" data-target="registerBox">Register</button>
+      <button class="tab" data-target="loginBox">Login</button>
+      <button class="tab" data-target="sessionsBox">List Sessions</button>
+      <button class="tab" data-target="deleteSessionBox">Delete Session</button>
+      <button class="tab" data-target="deleteAllSessionsBox">Delete all Sessions</button>
+      <button class="tab" data-target="refreshBox">Refresh</button>
+      <button class="tab" data-target="createNoteBox">Create Note</button>
+      <button class="tab" data-target="getNotesBox">List Notes</button>
+      <button class="tab" data-target="jwtPlaygroundBox">JWT</button>
+    </div>
+
+    <div class="tab-content">
+      <div id="registerBox" class="active">
+        <h1>Register</h1>
+        <div class="inputPack">
+          <select id="registerMethod">
+            <option value="POST">POST</option>
+            <option value="GET">GET</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <button id="registerFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="registerUsername" placeholder="Username">
+          <button id="registerCorruptUsername">Corrupt</button>
+          <button id="registerCopyUsername">Copy</button>
+          <button id="registerPasteUsername">Paste</button>
+        </div>
+        <div class="inputPack">
+          <input type="email" id="registerEmail" placeholder="Email">
+          <button id="registerCorruptEmail">Corrupt</button>
+          <button id="registerCopyEmail">Copy</button>
+          <button id="registerPasteEmail">Paste</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="registerPassword" placeholder="Password">
+          <button id="registerCorruptPassword">Corrupt</button>
+          <button id="registerCopyPassword">Copy</button>
+          <button id="registerPastePassword">Paste</button>
+        </div>
+        <button id="registerGenerate">Generate</button>
+        <button id="registerSubmit">Register</button>
+
+        <div id="registerResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="loginBox">
+        <h1>Login</h1>
+        <div class="inputPack">
+          <select id="loginMethod">
+            <option value="POST">POST</option>
+            <option value="GET">GET</option>
+            <option value="PUT">PUT</option>
+             <option value="DELETE">DELETE</option>
+          </select>
+          <button id="loginFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="loginUser" placeholder="Username or Email">
+          <button id="loginCopyUser">Copy</button>
+          <button id="loginPasteUser">Paste</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="loginPassword" placeholder="Password">
+          <button id="loginCopyPassword">Copy</button>
+          <button id="loginPastePassword">Paste</button>
+        </div>
+        <button id="loginSubmit">Login</button>
+        <div id="loginResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="sessionsBox">
+        <h1>List Sessions</h1>
+        <div class="inputPack">
+          <select id="sessionsMethod">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <button id="sessionsFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="accessTokenSessions" placeholder="eyJhbGciOiJIUzI1NiJ9...">
+          <button id="accessCopySessions">Copy</button>
+          <button id="accessPasteSessions">Paste</button>
+        </div>
+        <button id="sessionsSubmit">List sessions</button>
+        <div id="sessionsResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="deleteSessionBox">
+        <h1>Delete Session</h1>
+        <div class="inputPack">
+          <select id="deleteSessionMethod">
+            <option value="DELETE">DELETE</option>
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+          </select>
+          <button id="deleteSessionFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="idSessionDeleteSessions" placeholder="ID session">
+          <button id="idSessionCopyDeleteSessions">Copy</button>
+          <button id="idSessionPasteDeleteSessions">Paste</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="accessTokenDeleteSessions" placeholder="eyJhbGciOiJIUzI1NiJ9...">
+          <button id="accessCopyDeleteSessions">Copy</button>
+          <button id="accessPasteDeleteSessions">Paste</button>
+        </div>
+        <button id="deleteSessionsSubmit">Delete session</button>
+        <div id="deleteSessionsResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="deleteAllSessionsBox">
+        <h1>Revoke all Sessions</h1>
+        <div class="inputPack">
+          <select id="deleteAllSessionsMethod">
+            <option value="DELETE">DELETE</option>
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+          </select>
+          <button id="deleteAllSessionsFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="accessTokenDeleteAllSessions" placeholder="eyJhbGciOiJIUzI1NiJ9...">
+          <button id="accessCopyDeleteAllSessions">Copy</button>
+          <button id="accessPasteDeleteAllSessions">Paste</button>
+        </div>
+        <button id="deleteAllSessionsSubmit">Delete all sessions</button>
+        <div id="deleteAllSessionsResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="refreshBox">
+        <h1>Refresh</h1>
+        <div class="inputPack">
+          <select id="refreshMethod">
+            <option value="POST">POST</option>
+            <option value="GET">GET</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <button id="refreshFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="refreshToken">
+          <button id="refreshCopyRefreshToken">Copy</button>
+          <button id="refreshPasteRefreshToken">Paste</button>
+        </div>
+        <button id="refreshSubmit">Refresh</button>
+        <div id="refreshResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="createNoteBox">
+        <h1>Create Note</h1>
+        <div class="inputPack">
+          <select id="createNoteMethod">
+            <option value="POST">POST</option>
+            <option value="GET">GET</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <button id="createNoteFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="accessTokenCreateNote" placeholder="eyJhbGciOiJIUzI1NiJ9...">
+          <button id="accessCopyCreateNote">Copy</button>
+          <button id="accessPasteCreateNote">Paste</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="titleCreateNote" placeholder="title">
+          <button id="titleCopyCreateNote">Copy</button>
+          <button id="titlePasteCreateNote">Paste</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="contentCreateNote" placeholder="content">
+          <button id="contentCopyCreateNote">Copy</button>
+          <button id="contentPasteCreateNote">Paste</button>
+        </div>
+        <button id="createNoteSubmit">Send note</button>
+        <div id="createNoteResponse" class="collapsed response-card"></div>
+      </div>
+
+      <div id="getNotesBox">
+        <h1>List Notes</h1>
+        <div class="inputPack">
+           <select id="getNotesMethod">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <button id="getNotesFixMethod">Fix</button>
+        </div>
+        <div class="inputPack">
+          <input type="text" id="accessTokenGetNotes">
+          <button id="accessCopyGetNotes">Copy</button>
+          <button id="accessPasteGetNotes">Paste</button>
+        </div>
+        <button id="getNotesSubmit">List notes</button>
+        <div id="getNotesResponse" class="collapsed response-card"></div>
+      </div>
+      <div id="jwtPlaygroundBox">
+        <h1>Decode</h1>
+        <div class="inputPack">
+          <input type="text" id="jwtText">
+          <button id="JWTCopy">Copy</button>
+          <button id="JWTPaste">Paste</button>
+        </div>
+        <button id="jwtPlaygroundSubmit">Check</button>
+        <h2>Header</h2>
+        <div id="decodedHeader" class="collapsed response-card"></div>
+        <h2>Body</h2>
+        <div id="decodedBody" class="collapsed response-card"></div>
+      </div>
+    </div>
+    <div class="project-info" id="promoPanel">
+      <a href="https://github.com/MarcpTr/SpringBoot-JWT-Template" class="preview-card" target="_blank"
+        rel="noopener noreferrer">
+
+        <img src="/SpringBoot-JWT-Template.png">
+
+        <div class="preview-content">
+          <h3>SpringBoot JWT Template</h3>
+          <p>API RESTful segura con Spring Boot, Spring Security 6 y JWT.</p>
+        </div>
+      </a>
+
+      <button class="toggle-toast" id="toggleToast">—</button>
+    </div>
+  </div>
+
+  <template id="row-template">
+    <div class="item">
+      <span class="key"></span>
+      <span class="value"></span>
+      <button class="expand hidden">▶</button>
+      <button class="copy">⧉</button>
+    </div>
+  </template>
+
+  <template id="nested-template">
+    <div class="nested hidden"></div>
+  </template>
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const boxes = document.querySelectorAll(
+      "#registerBox, #loginBox, #sessionsBox, #deleteSessionBox, #deleteAllSessionsBox, #refreshBox, #createNoteBox, #getNotesBox, #jwtPlaygroundBox"
+    );
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        boxes.forEach(box => box.classList.remove("active"));
+        document.getElementById(tab.dataset.target).classList.add("active");
+      });
+    });
+
+    document.querySelector(".tab.active").click();
+
+    const panel = document.getElementById("promoPanel");
+    const toggleBtn = document.getElementById("toggleToast");
+
+    toggleBtn.addEventListener("click", () => {
+      panel.classList.toggle("minimized");
+
+      if (panel.classList.contains("minimized")) {
+        toggleBtn.textContent = "+";
+      } else {
+        toggleBtn.textContent = "—";
+      }
+    });
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

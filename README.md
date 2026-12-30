@@ -142,49 +142,6 @@ Authorization: Bearer <access_token>
 
 Los endpoints y métodos indicados corresponden al contrato previsto para el backend de referencia. Si se modifica la API o se conecta otra implementación, será necesario ajustar la configuración correspondiente.
 
-## Instalación y ejecución
-
-### Requisitos
-
-- Navegador web moderno.
-- Python o cualquier servidor HTTP estático.
-- Una API REST compatible y accesible.
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/MarcpTr/JWT-Playground.git
-cd JWT-Playground
-```
-
-### 2. Configurar la API
-
-Configura la URL base del backend en la configuración utilizada por la aplicación, actualmente definida en `main.js`.
-
-Ejemplo:
-
-```javascript
-const API_BASE_URL = "https://jwt.marcpericot.es";
-```
-
-Si deseas conectar otra API, tendrás que adaptar también los endpoints, métodos HTTP, cabeceras y formatos de datos cuando su contrato sea diferente.
-
-### 3. Ejecutar la aplicación
-
-Puedes utilizar el servidor HTTP integrado de Python:
-
-```bash
-python -m http.server 5500
-```
-
-Abre la siguiente dirección en el navegador:
-
-```text
-http://localhost:5500
-```
-
-También puedes utilizar cualquier otro servidor HTTP estático compatible con módulos JavaScript.
-
 ## Demo
 
 La aplicación está disponible en:
